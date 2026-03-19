@@ -62,17 +62,16 @@ class AuthController extends BaseController
       return redirect()->back()->withInput()->with('errors', ['email' => 'Invalid email or password']);
     }
 
+    $session = session();
+    $session->regenerate();
 
-    session()->set([
+    $session->set([
       'user_id' => $user['id'],
       'user_name' => $user['name'],
-      // 'user_email' => $user['email'],
       'isLoggedIn' => true
     ]);
 
     return redirect()->to('/tasks')->with('success', 'Login successful');
-
-    // Login successful
   }
 
   public function logout()
